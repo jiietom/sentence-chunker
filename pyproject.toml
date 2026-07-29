@@ -1,0 +1,11 @@
+[project]
+name = "sentence-chunker"
+version = "0.1.0"
+description = "Sentence-aware text chunker with overlapping windows."
+authors = [{ name = "Owen E." }]
+requires-python = ">=3.10"
+license = { text = "MIT" }
+readme = "README.md"
+
+[project.scripts]
+chunker = "chunker.cli:main"
