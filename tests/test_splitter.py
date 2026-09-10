@@ -17,6 +17,12 @@ class ChunkTextTests(unittest.TestCase):
         self.assertGreaterEqual(len(chunks), 2)
         self.assertTrue(all(len(chunk) <= 30 for chunk in chunks))
 
+    def test_adds_word_boundary_overlap(self):
+        text = 'Alpha beta gamma. Delta epsilon zeta.'
+        chunks = chunk_text(text, size=30, overlap=8)
+        self.assertEqual(len(chunks), 2)
+        self.assertTrue(chunks[1].startswith('gamma.'))
+
     def test_hard_splits_long_sentence(self):
         text = 'word ' * 30
         chunks = chunk_text(text.strip(), size=20, overlap=4)

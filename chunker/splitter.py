@@ -35,6 +35,16 @@ def _validate(size: int, overlap: int) -> None:
         raise ValueError('overlap must be smaller than size')
 
 
+def _overlap_tail(text: str, limit: int) -> str:
+    if limit <= 0 or not text:
+        return ''
+    tail = text[-limit:]
+    space = tail.find(' ')
+    if space >= 0:
+        tail = tail[space + 1:]
+    return tail.strip()
+
+
 def _hard_split(sentence: str, size: int, overlap: int) -> list[str]:
     pieces: list[str] = []
     start = 0
@@ -77,7 +87,7 @@ def chunk_text(text: str, size: int = 1200, overlap: int = 150) -> list[str]:
             continue
 
         chunks.append(current)
-        tail = current[-overlap:].strip() if overlap else ''
+        tail = _overlap_tail(current, overlap)
         with_tail = f'{tail} {sentence}'.strip() if tail else sentence
         current = with_tail if len(with_tail) <= size else sentence
         index += 1
