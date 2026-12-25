@@ -83,3 +83,5 @@ python -m py_compile chunker/*.py tests/*.py
 ## Limitations
 
 The splitter uses punctuation and whitespace rather than a language model. Abbreviations such as `Dr.` can be treated as sentence boundaries. Input is decoded as UTF-8. Output is plain text or JSON; no files are written.
+
+Overlap tails are trimmed at the first space so chunks do not start mid-word; if the tail plus the next sentence exceeds the size limit, the tail is dropped.
